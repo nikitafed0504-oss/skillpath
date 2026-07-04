@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-собеседование — Компетенции</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+:root{
+  --blue:#1a6fd4;--blue-d:#0f4fa0;--blue-mid:#3b8ee8;--teal:#0cb8a0;
+  --green:#0cb8a0;--green-d:#089082;
+  --ink:#1a1f35;--muted:#6b748a;--line:#eaecf2;--bg:#f4f6fa;--blue-light:#e8f1fc;
+  --ok:#e0f7f4;--ok-b:#0cb8a0;--bad:#fdebec;--bad-b:#d9534f;
+  --radius:14px;--shadow:0 4px 20px rgba(26,111,212,.10)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);background-image:radial-gradient(1100px 480px at 100% -10%, #e8f1fc 0%, transparent 60%)}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.logo-text{font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.logo-text span{color:var(--blue)}
+h1{font-size:24px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px;line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.btn-ghost:hover{background:var(--blue-light)}
+.hidden{display:none}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.role{display:flex;align-items:center;gap:14px;cursor:pointer;transition:.15s}
+.role:hover{border-color:var(--blue);box-shadow:0 8px 26px rgba(26,111,212,.16);transform:translateY(-2px)}
+.role .i{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;flex-shrink:0}
+.role h3{margin:0 0 2px;font-size:16px;font-weight:600}
+.role p{margin:0;color:var(--muted);font-size:13px}
+#chatBox{display:flex;flex-direction:column;gap:12px;min-height:300px;margin-bottom:14px}
+.msg{max-width:82%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.ai{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:var(--shadow)}
+.me{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing{color:var(--muted);font-size:13px;align-self:flex-start}
+.warn{color:#b23b38;font-size:12px;align-self:flex-end;margin-top:-6px}
+.inputbar{display:flex;gap:10px}
+textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;height:50px;background:#fff}
+textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light)}
+.btn{border:none;border-radius:12px;padding:0 24px;font-size:15px;font-weight:600;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--blue),var(--teal));transition:.15s}
+.btn:hover{filter:brightness(1.05);box-shadow:var(--shadow)}
+.btn:disabled{opacity:.5;cursor:default;filter:none;box-shadow:none}
+.btn-ghost{height:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="logo" href="/dashboard">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><polyline points="4 17 9 12 13 16 22 7"/><polyline points="14 7 22 7 22 15"/></svg></div>
+      <span class="logo-text">Skill<span>Path</span></span>
+    </a>
+    <a class="btn-ghost" href="/dashboard">← В кабинет</a>
+  </header>
+
+  <section id="pick">
+    <h1>AI-собеседование</h1>
+    <p class="sub">Выберите направление — ИИ-интервьюер задаст вопросы и в конце даст рекомендации.</p>
+    <div class="card role" data-role="backend"><div class="i" style="background:linear-gradient(135deg,#1a6fd4,#3b8ee8)">⚙️</div><div><h3>Backend Developer</h3><p>Python, SQL, API</p></div></div>
+    <div class="card role" data-role="frontend"><div class="i" style="background:linear-gradient(135deg,#0cb8a0,#12cbb0)">🖥️</div><div><h3>Frontend Developer</h3><p>HTML, CSS, JavaScript</p></div></div>
+    <div class="card role" data-role="infosec"><div class="i" style="background:linear-gradient(135deg,#0f4fa0,#1a6fd4)">🛡️</div><div><h3>Информационная безопасность</h3><p>ИБ, ПД, РБПО</p></div></div>
+  </section>
+
+  <section id="chat" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h1 id="chatTitle" style="margin:0;font-size:20px"></h1>
+      <button class="btn-ghost" id="restart">← Сменить направление</button>
+    </div>
+    <div id="chatBox"></div>
+    <div class="inputbar">
+      <textarea id="input" placeholder="Ваш ответ..."></textarea>
+      <button class="btn" id="send">Отправить</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const API = "/api/ai/chat";
+const $ = s => document.querySelector(s);
+let role = null, history = [];
+const TITLES = {backend:"Backend Developer", frontend:"Frontend Developer", infosec:"Информационная безопасность"};
+
+/* ===== ФИЛЬТР МАТА И ГРУБЫХ СЛОВ =====
+   Заменяет нецензурную лексику звёздочками. Список легко расширять —
+   добавляй новые шаблоны в массив PROFANITY. */
+const PROFANITY = [
+  /[а-яё]*п[иi]зд[а-яё]*/gi,
+  /[а-яё]*бл[яа]д?[ьи]?\b/gi,
+  /х[уy][ийеёюя][а-яё]*/gi,
+  /[а-яё]*(ёб|еб)(ан|ат|ал|ну|ло|лан|ись|ёт|ет|аш|их)[а-яё]*/gi,
+  /[а-яё]*(заеб|наеб|выеб|уеб|подъеб|объеб|въеб|долбоёб|долбоеб)[а-яё]*/gi,
+  /\bсук[аиоуйеы][а-яё]*/gi,
+  /[а-яё]*муд[аио][а-яё]*/gi,
+  /[а-яё]*пид[оа]р[а-яё]*/gi,
+  /[а-яё]*гандон[а-яё]*/gi,
+  /[а-яё]*залуп[а-яё]*/gi,
+  /[а-яё]*дроч[а-яё]*/gi,
+  /\bманд[аы]\b/gi,
+  /[а-яё]*(гавн|говн)[а-яё]*/gi,
+  /[а-яё]*дерьм[а-яё]*/gi,
+  /\bжоп[аыуео][а-яё]*/gi,
+  /[а-яё]*(ссан|обоссан)[а-яё]*/gi,
+  /\bхер[аоуые][а-яё]*/gi,
+];
+function clean(text){
+  let out = String(text);
+  PROFANITY.forEach(re => { out = out.replace(re, m => "*".repeat(m.length)); });
+  return out;
+}
+
+document.querySelectorAll(".role").forEach(el=> el.onclick = ()=> start(el.dataset.role));
+$("#restart").onclick = ()=>{ $("#chat").classList.add("hidden"); $("#pick").classList.remove("hidden"); };
+$("#send").onclick = sendMsg;
+$("#input").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); sendMsg(); }});
+
+function start(r){
+  role = r; history = [];
+  $("#pick").classList.add("hidden"); $("#chat").classList.remove("hidden");
+  $("#chatTitle").textContent = "Собеседование · " + TITLES[r];
+  $("#chatBox").innerHTML = "";
+  history.push({role:"user", content:"Здравствуйте! Я готов(а) начать собеседование."});
+  bubble("me","Здравствуйте! Я готов(а) начать собеседование.");
+  ask();
+}
+function bubble(who, text){
+  const d = document.createElement("div");
+  d.className = "msg " + who; d.textContent = text;
+  $("#chatBox").appendChild(d);
+  d.scrollIntoView({behavior:"smooth", block:"end"});
+}
+function sendMsg(){
+  const raw = $("#input").value.trim();
+  if(!raw) return;
+  $("#input").value = "";
+  const t = clean(raw);
+  if(t !== raw){
+    const w = document.createElement("div");
+    w.className = "warn"; w.textContent = "нецензурные слова скрыты";
+    $("#chatBox").appendChild(w);
+  }
+  history.push({role:"user", content:t});
+  bubble("me", t);
+  ask();
+}
+async function ask(){
+  $("#send").disabled = true;
+  const typing = document.createElement("div");
+  typing.className = "typing"; typing.textContent = "ИИ печатает…";
+  $("#chatBox").appendChild(typing);
+  try{
+    const res = await fetch(API, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ role, messages: history })
+    });
+    const data = await res.json();
+    typing.remove();
+    const reply = clean(data.reply);
+    history.push({role:"assistant", content:reply});
+    bubble("ai", reply);
+  }catch(err){
+    typing.remove();
+    bubble("ai", "⚠️ Сервер недоступен. Проверь, что запущен uvicorn.");
+  }finally{
+    $("#send").disabled = false; $("#input").focus();
+  }
+}
+</script>
+</body>
+</html>

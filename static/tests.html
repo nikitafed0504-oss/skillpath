@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тестирование — Компетенции</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+:root{
+  --blue:#1a6fd4;--blue-d:#0f4fa0;--blue-mid:#3b8ee8;--teal:#0cb8a0;
+  --green:#0cb8a0;--green-d:#089082;
+  --ink:#1a1f35;--muted:#6b748a;--line:#eaecf2;--bg:#f4f6fa;--blue-light:#e8f1fc;
+  --ok:#e0f7f4;--ok-b:#0cb8a0;--bad:#fdebec;--bad-b:#d9534f;
+  --radius:14px;--shadow:0 4px 20px rgba(26,111,212,.10)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);background-image:radial-gradient(1100px 480px at 100% -10%, #e8f1fc 0%, transparent 60%)}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.logo-text{font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.logo-text span{color:var(--blue)}
+h1{font-size:24px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px;line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.btn-ghost:hover{background:var(--blue-light)}
+.hidden{display:none}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.q .qnum{color:var(--blue);font-weight:600;font-size:13px}
+.tag{font-size:11px;color:var(--muted);background:#eef1f6;border-radius:6px;padding:2px 8px;margin-left:8px}
+.q h4{margin:6px 0 14px;font-size:15px;font-weight:600;line-height:1.45}
+.opt{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;cursor:pointer;font-size:14px;transition:.12s}
+.opt:hover{border-color:var(--blue);background:var(--blue-light)}
+.opt input{accent-color:var(--blue);width:18px;height:18px;flex-shrink:0}
+.opt.correct{background:var(--ok);border-color:var(--ok-b)}
+.opt.wrong{background:var(--bad);border-color:var(--bad-b)}
+.btn{border:none;border-radius:12px;height:46px;padding:0 26px;font-size:15px;font-weight:600;cursor:pointer;color:#fff;transition:.15s}
+.btn:hover{filter:brightness(1.05);box-shadow:var(--shadow)}
+.btn-blue{background:linear-gradient(135deg,var(--blue),var(--blue-mid))}
+.btn-green{background:linear-gradient(135deg,var(--teal),#12cbb0)}
+.btn-ghost{color:var(--blue)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.counter{color:var(--muted);font-size:14px}
+.score-num{font-size:48px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.badge{display:inline-block;padding:6px 16px;border-radius:999px;font-size:14px;font-weight:600;margin-top:12px}
+.badge.pass{background:var(--ok);color:#08776a}
+.badge.fail{background:var(--bad);color:#b23b38}
+.progress{height:8px;background:#e7ebf3;border-radius:99px;overflow:hidden;margin:16px 0 10px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));width:0;transition:.3s}
+.loadtext{color:var(--muted);font-size:14px;text-align:center}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:14px;justify-content:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="logo" href="/dashboard">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><polyline points="4 17 9 12 13 16 22 7"/><polyline points="14 7 22 7 22 15"/></svg></div>
+      <span class="logo-text">Skill<span>Path</span></span>
+    </a>
+    <a class="btn-ghost" href="/dashboard">← В кабинет</a>
+  </header>
+
+  <!-- СТАРТ -->
+  <section id="start">
+    <h1>Тестирование компетенций</h1>
+    <p class="sub">30 вопросов по 6 темам: SQL, Python, HTML, CSS, сети и информационная безопасность. Вопросы генерирует ИИ, поэтому каждый тест уникальный.</p>
+    <div class="card" style="text-align:center">
+      <button class="btn btn-blue" id="startBtn">Начать тест</button>
+      <label class="toggle"><input type="checkbox" id="fast"> быстрый режим (без ИИ, мгновенно)</label>
+    </div>
+  </section>
+
+  <!-- ГЕНЕРАЦИЯ -->
+  <section id="loading" class="hidden">
+    <div class="card" style="text-align:center">
+      <h1 style="font-size:18px">Генерируем тест…</h1>
+      <div class="progress"><i id="genBar"></i></div>
+      <p class="loadtext" id="genText"></p>
+      <p class="loadtext" style="font-size:12px">ИИ придумывает вопросы — это может занять до пары минут.</p>
+    </div>
+  </section>
+
+  <!-- ТЕСТ -->
+  <section id="quiz" class="hidden">
+    <h1>Тест компетенций</h1>
+    <p class="sub">Отметьте ответы, которые считаете верными.</p>
+    <div class="progress"><i id="progBar"></i></div>
+    <div id="questions"></div>
+    <div class="bar">
+      <span class="counter" id="counter"></span>
+      <button class="btn btn-green" id="submitBtn">Завершить тест</button>
+    </div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section id="result" class="hidden">
+    <div class="card" style="text-align:center">
+      <div class="score-num" id="scoreNum"></div>
+      <div class="counter" id="scoreText"></div>
+      <div id="scoreBadge"></div>
+    </div>
+    <div class="bar" style="margin-bottom:20px">
+      <button class="btn btn-ghost" id="backBtn">← На главную</button>
+      <button class="btn btn-blue" id="retryBtn">Новый тест</button>
+    </div>
+    <div id="review"></div>
+  </section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let testId = null, questions = [], answers = {};
+
+$("#startBtn").onclick = generate;
+$("#retryBtn").onclick = ()=>{ show("start"); };
+$("#backBtn").onclick = ()=>{ show("start"); };
+$("#submitBtn").onclick = submit;
+
+function show(id){
+  ["start","loading","quiz","result"].forEach(s=> $("#"+s).classList.add("hidden"));
+  $("#"+id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+async function generate(){
+  const useAI = !$("#fast").checked;
+  show("loading");
+  answers = {}; questions = [];
+  try{
+    const startRes = await fetch("/api/tests/start", {method:"POST"});
+    const startData = await startRes.json();
+    testId = startData.test_id;
+    const themes = startData.themes;
+
+    for(let i=0;i<themes.length;i++){
+      $("#genText").textContent = `Тема ${i+1} из ${themes.length}: ${themes[i].label}`;
+      $("#genBar").style.width = (i/themes.length*100)+"%";
+      const r = await fetch("/api/tests/generate_theme", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({ test_id:testId, theme_id:themes[i].id, ai:useAI, per_theme:5 })
+      });
+      const d = await r.json();
+      questions = questions.concat(d.questions || []);
+    }
+    $("#genBar").style.width = "100%";
+    // перемешиваем темы между собой
+    for(let i=questions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[questions[i],questions[j]]=[questions[j],questions[i]];}
+    renderQuiz();
+  }catch(e){
+    show("start");
+    alert("Не удалось сгенерировать тест. Проверь, что сервер запущен (uvicorn).");
+  }
+}
+
+function renderQuiz(){
+  const box = $("#questions"); box.innerHTML = "";
+  questions.forEach((item, qi)=>{
+    const opts = item.options.map((text, oi)=>`
+      <label class="opt"><input type="checkbox" data-q="${item.id}" data-o="${oi}"><span>${escapeHtml(text)}</span></label>`).join("");
+    const card = document.createElement("div");
+    card.className = "card q";
+    card.innerHTML = `<div class="qnum">Вопрос ${qi+1} <span class="tag">${escapeHtml(item.theme)}</span></div>
+      <h4>${escapeHtml(item.q)}</h4>${opts}`;
+    box.appendChild(card);
+  });
+  box.querySelectorAll('input[type=checkbox]').forEach(c=>{
+    c.addEventListener("change", e=>{
+      const qid = e.target.dataset.q, oi = parseInt(e.target.dataset.o);
+      answers[qid] = answers[qid] || [];
+      if(e.target.checked){ if(!answers[qid].includes(oi)) answers[qid].push(oi); }
+      else { answers[qid] = answers[qid].filter(x=>x!==oi); }
+      updateCounter();
+    });
+  });
+  updateCounter();
+  show("quiz");
+}
+
+function updateCounter(){
+  const done = Object.values(answers).filter(a=>a.length>0).length;
+  $("#counter").textContent = `Отвечено: ${done} из ${questions.length}`;
+  $("#progBar").style.width = (done/questions.length*100)+"%";
+}
+
+async function submit(){
+  const done = Object.values(answers).filter(a=>a.length>0).length;
+  if(done < questions.length && !confirm(`Отвечено ${done} из ${questions.length}. Завершить тест?`)) return;
+  const res = await fetch("/api/tests/grade", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ test_id:testId, answers })
+  });
+  const data = await res.json();
+  if(data.error){ alert(data.error); return; }
+  renderResult(data);
+}
+
+function renderResult(data){
+  const pct = Math.round(data.correct/data.total*100);
+  const pass = pct >= 60;
+  $("#scoreNum").textContent = `${data.correct} / ${data.total}`;
+  $("#scoreNum").style.color = pass ? "var(--green)" : "var(--bad-b)";
+  $("#scoreText").textContent = `Правильных ответов: ${pct}%`;
+  $("#scoreBadge").innerHTML = pass ? `<span class="badge pass">✓ Тест пройден</span>` : `<span class="badge fail">Нужно набрать 60%</span>`;
+
+  const byId = {}; questions.forEach(q=> byId[q.id]=q);
+  const rev = $("#review"); rev.innerHTML = "<h1 style='font-size:18px'>Разбор ответов</h1>";
+  data.results.forEach((r, i)=>{
+    const q = byId[r.id]; if(!q) return;
+    const opts = q.options.map((text, oi)=>{
+      let cls = "opt";
+      if(r.correct.includes(oi)) cls += " correct";
+      else if(r.selected.includes(oi)) cls += " wrong";
+      return `<div class="${cls}">${escapeHtml(text)}</div>`;
+    }).join("");
+    const card = document.createElement("div");
+    card.className = "card q";
+    card.innerHTML = `<div class="qnum">${r.ok?"✓":"✗"} Вопрос ${i+1} <span class="tag">${escapeHtml(q.theme)}</span></div>
+      <h4>${escapeHtml(q.q)}</h4>${opts}`;
+    rev.appendChild(card);
+  });
+  show("result");
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+</script>
+</body>
+</html>
